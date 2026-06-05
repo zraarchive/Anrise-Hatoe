@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Anrise Hatoe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f8f5f2;
+        color: #3f322c;
+        animation: fadeBody 1s ease;
+      }
+
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: #1b1412;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: 0.6s ease;
+      }
+
+      #loader .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 40px;
+        color: #d6a47b;
+        text-align: center;
+        animation: fadeZoom 1.2s ease-in-out infinite alternate;
+      }
+
+      @keyframes fadeZoom {
+        from {
+          transform: scale(0.95);
+          opacity: 0.6;
+        }
+        to {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+
+      /* ini buat ngilangin loader */
+      .hide {
+        display: none;
+      }
+
+      /* SIDEBAR */
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        height: 100%;
+        background: #2f2522;
+        padding: 30px 25px;
+        transition: 0.3s;
+        z-index: 1000;
+        overflow-y: auto;
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        color: white;
+        margin-bottom: 50px;
+        line-height: 1.2;
+      }
+
+      .sidebar ul {
+        list-style: none;
+      }
+
+      .sidebar ul li {
+        margin: 18px 0;
+      }
+
+      .sidebar ul li a {
+        color: #f4e7dc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: 0.3s;
+        font-weight: 500;
+      }
+
+      .sidebar ul li a:hover {
+        color: #d8a67b;
+        padding-left: 6px;
+      }
+
+      /* MENU BUTTON */
+
+      .menu-btn {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: #2f2522;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 20px;
+        z-index: 1200;
+        cursor: pointer;
+      }
+
+      /* MAIN */
+
+      .main {
+        margin-left: 260px;
+        padding: 40px;
+      }
+
+      /* HERO */
+      .hero {
+        width: calc(100% + 40px);
+        margin-left: -20px;
+        margin-bottom: 50px;
+        padding: 0;
+      }
+
+      .hero-banner {
+        width: 100%;
+        display: block;
+        border-radius: 35px;
+      }
+
+      /* SECTION */
+
+      .section-title {
+        margin-bottom: 25px;
+      }
+
+      .section-title.boxed {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+}
+@media(max-width:768px){
+  .section-title.boxed{
+    padding:30px 20px;
+  }
+}
+
+.section-title.boxed h2 {
+  margin-bottom: 15px;
+}
+
+.section-title.boxed p {
+  font-size: 14px;
+  line-height: 2;
+  color: #756862;
+}
+      .section-title h2 {
+        font-size: 38px;
+        font-family: "Playfair Display", serif;
+        margin-bottom: 10px;
+      }
+
+      .section-title p {
+        color: #7f7069;
+        font-size: 14px;
+      }
+
+      /* CARDS */
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 60px;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 28px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card h3 {
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+
+      .card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #766962;
+      }
+
+      /* PRODUCTS */
+
+      .product-card {
+        flex: 1;
+        min-width: 260px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        transition: 0.4s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .product-info {
+        padding: 25px;
+      }
+
+      .product-info h3 {
+        margin-bottom: 10px;
+        font-size: 24px;
+      }
+
+      .price {
+        color: #b57657;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .product-info p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #756862;
+        margin-bottom: 20px;
+      }
+
+      .order-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #2f2522;
+        color: white;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .order-btn:hover {
+        background: #b57657;
+      }
+
+      /* TESTIMONI */
+
+      .testimoni {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 60px;
+      }
+
+      .testi-card {
+        background: white;
+        padding: 30px;
+        border-radius: 28px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .testi-card h4 {
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .testi-card p {
+        line-height: 1.9;
+        font-size: 14px;
+        color: #756862;
+      }
+
+      /* PROMO */
+
+      .promo {
+        background: #2f2522;
+        padding: 65px;
+        border-radius: 35px;
+        color: white;
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .promo h2 {
+        font-size: 45px;
+        font-family: "Playfair Display", serif;
+        margin-bottom: 15px;
+      }
+
+      .promo p {
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.9;
+        margin-bottom: 30px;
+      }
+
+      .promo a {
+        display: inline-block;
+        padding: 15px 30px;
+        background: #d6a47b;
+        color: white;
+        text-decoration: none;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+
+      .product-gallery {
+        padding: 20px 20px 0;
+      }
+
+      .main-product-image {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+        border-radius: 24px;
+        margin-bottom: 12px;
+      }
+
+      .thumbs {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+
+      .thumbs img {
+        width: 75px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+        flex-shrink: 0;
+      }
+
+      .thumbs img:hover {
+        transform: scale(1.06);
+        opacity: 0.9;
+      }
+      /* COUNTDOWN */
+
+      #countdown {
+        font-size: 38px;
+        font-family: "Playfair Display", serif;
+        margin-bottom: 30px;
+      }
+
+      /* FOUNDER */
+
+      .founder {
+        background: white;
+        padding: 60px;
+        border-radius: 35px;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+      .founder-wrap{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+
+.founder-wrap img{
+  width:320px;
+  height:auto;
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.08);
+}
+.founder-content{
+  flex:1;
+}
+
+@media(max-width:900px){
+
+  .founder-wrap{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .founder-wrap img{
+    width:220px;
+    height:220px;
+  }
+
+}
+
+      .founder p {
+        line-height: 2;
+        font-size: 15px;
+        color: #756862;
+      }
+
+      /* FULL CATALOG */
+
+     @media (max-width: 900px) {
+
+  .catalog-box {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 25px;
+  }
+}
+
+      .catalog-box {
+        background: white;
+        padding: 80px;
+        border-radius: 40px;
+        text-align: center;
+        max-width: 100%;
+        width: 100%;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      }
+
+      .catalog-box h3 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+      .catalog-box p {
+        max-width: 750px;
+        margin: auto;
+        line-height: 2;
+        font-size: 16px;
+        color: #756862;
+        margin-bottom: 35px;
+      }
+
+     .catalog-buttons{
+  flex-direction:column;
+  gap:12px;
+}
+
+.catalog-btn{
+  width:100%;
+  text-align:center;
+}
+
+      .catalog-btn {
+        display: inline-block;
+        padding: 16px 34px;
+        background: #2f2522;
+        color: white;
+        text-decoration: none;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+
+      .catalog-btn.secondary {
+        background: #d6a47b;
+      }
+
+      /* FOOTER */
+
+      footer {
+        padding: 25px;
+        text-align: center;
+        font-size: 14px;
+        color: #8f817a;
+      }
+/* FAQ SECTION */
+
+.faq-section{
+  margin: 80px 0;
+}
+
+.faq-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.faq-box{
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.faq-box:hover{
+  transform: translateY(-5px);
+}
+
+.faq-box h3{
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.faq-box p{
+  font-size: 13px;
+  line-height: 1.6;
+  color: #756862;
+}
+      /* BOTTOM NAV */
+
+      .bottom-nav {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 14px 10px;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.08);
+        z-index: 999;
+      }
+
+      .bottom-nav a {
+        text-decoration: none;
+        font-size: 13px;
+        color: #5a4a43;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-weight: 500;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 900px) {
+        .sidebar {
+          left: -100%;
+        }
+
+        .sidebar.active {
+          left: 0;
+        }
+
+        .menu-btn {
+          display: block;
+        }
+
+        .main {
+          margin-left: 0;
+          padding: 90px 20px 100px;
+        }
+
+        .hero {
+          padding: 70px 30px;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .promo {
+          padding: 45px 25px;
+        }
+
+        .promo h2 {
+          font-size: 34px;
+        }
+
+        .founder {
+          padding: 35px 25px;
+        }
+
+        .bottom-nav {
+          display: flex;
+        }
+        /* CATALOG SECTION */
+
+        .catalog-section {
+          background: white;
+          padding: 70px 50px;
+          border-radius: 35px;
+          text-align: center;
+          margin-bottom: 60px;
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+        }
+
+        .catalog-section h2 {
+          font-size: 52px;
+          font-family: "Playfair Display", serif;
+          margin-bottom: 20px;
+          color: #3f322c;
+        }
+
+        .catalog-section p {
+          max-width: 700px;
+          margin: auto;
+          line-height: 2;
+          font-size: 15px;
+          color: #756862;
+          margin-bottom: 35px;
+        }
+
+        .catalog-buttons {
+          display: flex;
+          justify-content: center;
+          gap: 15px;
+          flex-wrap: wrap;
+        }
+      }
+      /* =========================
+        MOBILE UI REVAMP PREMIUM
+        ANRISE HATOE
+        ========================= */
+
+      /* =========================
+        MOBILE UI REVAMP PREMIUM
+        ANRISE HATOE
+        ========================= */
+
+      @media (max-width: 900px) {
+        .catalog-box {
+          padding: 40px 25px;
+          border-radius: 30px;
+        }
+
+        .catalog-box h3 {
+          font-size: 28px;
+        }
+
+        .catalog-box p {
+          font-size: 14px;
+          line-height: 2;
+        }
+
+        .catalog-buttons {
+          flex-direction: column;
+        }
+
+        .catalog-btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        body {
+          background: #f8f5f2;
+          overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+          left: -100%;
+          width: 280px;
+          background: rgba(34, 27, 24, 0.97);
+          backdrop-filter: blur(12px);
+          padding-top: 90px;
+          box-shadow: 10px 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar.active {
+          left: 0;
+        }
+
+        .sidebar ul li {
+          margin: 24px 0;
+        }
+
+        .sidebar ul li a {
+          font-size: 16px;
+          letter-spacing: 0.5px;
+        }
+
+        /* MENU BUTTON */
+
+        .menu-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 50px;
+          height: 50px;
+          border-radius: 18px;
+          background: rgba(47, 37, 34, 0.92);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+          top: 18px;
+          left: 18px;
+          font-size: 22px;
+        }
+
+        /* MAIN */
+
+        .main {
+          margin-left: 0;
+          padding: 85px 18px 110px;
+        }
+
+        /* HERO */
+
+        .hero-banner{
+  max-height:500px;
+  object-fit:cover;
+}
+
+        .hero::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.55)
+          );
+        }
+
+        .hero h1,
+        .hero p,
+        .hero a {
+          position: relative;
+          z-index: 2;
+        }
+
+        .hero h1 {
+          font-size: 44px;
+          line-height: 1.15;
+          margin-bottom: 18px;
+        }
+
+        .hero p {
+          font-size: 14px;
+          line-height: 2;
+          max-width: 100%;
+          margin-bottom: 28px;
+          color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero a {
+          width: fit-content;
+          padding: 15px 28px;
+          border-radius: 999px;
+          font-size: 14px;
+          background: #d6a47b;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* SECTION TITLE */
+        #products.section-title {
+          background: white;
+          padding: 50px 40px;
+          border-radius: 30px;
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+          max-width: 850px;
+          margin: 0 auto 40px auto;
+          text-align: center;
+        }
+
+        .section-title {
+          margin-bottom: 22px;
+          padding-left: 6px;
+        }
+
+        .section-title h2 {
+          font-size: 32px;
+          line-height: 1.2;
+        }
+
+        .section-title p {
+          font-size: 13px;
+          line-height: 1.7;
+        }
+
+        .products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: stretch;
+}
+
+.product-card {
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.main-product-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-info h3 {
+  font-size: 18px;
+}
+
+.product-info p {
+  font-size: 13px;
+  color: #756862;
+  line-height: 1.6;
+}
+        /* TESTIMONIAL */
+
+        .testimoni {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .testi-card {
+          padding: 28px;
+          border-radius: 30px;
+        }
+
+        .testi-card h4 {
+          font-size: 22px;
+          margin-bottom: 14px;
+        }
+
+        .testi-card p {
+          line-height: 2;
+        }
+
+        /* PROMO */
+
+        .promo {
+          padding: 55px 24px;
+          border-radius: 35px;
+          margin-bottom: 40px;
+        }
+
+        .promo h2 {
+          font-size: 38px;
+          line-height: 1.2;
+          margin-bottom: 18px;
+        }
+
+        .promo p {
+          font-size: 14px;
+          line-height: 2;
+          margin-bottom: 28px;
+        }
+
+        .promo a {
+          width: 100%;
+          padding: 15px;
+          font-size: 14px;
+        }
+
+        /* COUNTDOWN */
+
+        #countdown {
+          font-size: 42px;
+          line-height: 1.4;
+          margin-bottom: 30px;
+        }
+
+        /* FOUNDER */
+
+        .founder {
+          padding: 35px 25px;
+          border-radius: 35px;
+        }
+
+        .founder p {
+          font-size: 14px;
+          line-height: 2.2;
+        }
+
+        /* FOOTER */
+        /* CATALOG SECTION */
+        .catalog-section {
+          margin-bottom: 60px;
+        }
+
+        .catalog-box {
+          background: white;
+          padding: 70px;
+          border-radius: 35px;
+          text-align: center;
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+          max-width: 1000px;
+          margin: auto;
+        }
+
+        .catalog-box h3 {
+          font-size: 46px;
+          font-family: "Playfair Display", serif;
+          margin-bottom: 20px;
+        }
+
+        .catalog-box p {
+          max-width: 700px;
+          margin: auto;
+          line-height: 2;
+          color: #756862;
+          margin-bottom: 30px;
+        }
+
+        .catalog-buttons {
+          display: flex;
+          justify-content: center;
+          gap: 15px;
+          flex-wrap: wrap;
+        }
+
+        .catalog-btn {
+          display: inline-block;
+          padding: 15px 30px;
+          background: #2f2522;
+          color: white;
+          text-decoration: none;
+          border-radius: 999px;
+          font-weight: 600;
+        }
+
+        .catalog-btn.secondary {
+          background: #d6a47b;
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav {
+          display: flex;
+          padding: 14px 8px;
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px);
+          border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .bottom-nav a {
+          font-size: 11px;
+          color: #5e4d45;
+          gap: 5px;
+          transition: 0.3s;
+        }
+
+        .bottom-nav a:hover {
+          transform: translateY(-3px);
+          color: #b57657;
+        }
+
+        .bottom-nav span {
+          font-size: 11px;
+        }
+      }
+      /* LOADER */
+
+      #loader .logo {
+        font-size: 42px;
+        line-height: 1.3;
+        letter-spacing: 1px;
+      }
+
+      /* SMOOTH ANIMATION */
+
+      .hero,
+      .card,
+      .product-card,
+      .testi-card,
+      .promo,
+      .founder {
+        animation: fadeUp 0.8s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+        z-index: 999;
+      }
+
+
+      /* PRODUCTS UPGRADE - CLEAN LUXURY CATALOG */
+
+.products{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+/* product card lebih clean & luxury feel */
+.product-card{
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* gambar */
+.product-card img.main-product-image{
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.product-card:hover img.main-product-image{
+  transform: scale(1.05);
+}
+
+/* thumbnail tetap clean */
+.thumbs{
+  display: flex;
+  gap: 8px;
+  padding: 10px 15px 0;
+}
+
+.thumbs img{
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.thumbs img:hover{
+  transform: scale(1.08);
+  opacity: 0.85;
+}
+
+/* info section */
+.product-info{
+  padding: 20px 22px 26px;
+  text-align: left;
+}
+
+.product-info h3{
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #2f2522;
+}
+
+.product-info p{
+  font-size: 13px;
+  line-height: 1.7;
+  color: #756862;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+  .products{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card img.main-product-image{
+    height: 380px;
+  }
+}
+
+      .overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .review-user{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.review-user img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #f0e6dd;
+}
+
+.review-user h5{
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+  color:#2f2522;
+}
+
+.review-user span{
+  font-size:12px;
+  color:#b57657;
+}
+
+.testi-card p{
+  margin-top:10px;
+  line-height:1.8;
+}
+    </style>
+  </head>
+
+  <body>
+    <div id="loader">
+      <div class="logo">Anrise<br />Hatoe</div>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <!-- OVERLAY SIDEBAR -->
+
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="sidebar">
+      <div class="logo">Anrise<br />Hatoe</div>
+
+      <ul>
+        <li><a href="#home" onclick="closeMenu()">home</a></li>
+        <li><a href="#products" onclick="closeMenu()">Products</a></li>
+       <li><a href="#quality">Material & Quality</a></li>
+        <li><a href="#testimonials" onclick="closeMenu()">Testimonials</a></li>
+        <li><a href="#reseller" onclick="closeMenu()">Reseller & Agent</a></li>
+        <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+        <li><a href="#founder" onclick="closeMenu()">Founder Message</a></li>
+      </ul>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <img
+          src="images/banneranrise.png"
+          class="hero-banner"
+          alt="Anrise Hatoe"
+        />
+      </section>
+
+      <div class="section-title boxed" id="products">
+        <h2>Carefully Selected For You</h2>
+
+        Each piece in our collection is thoughtfully selected to reflect
+        timeless beauty, confidence, and effortless elegance. We believe that
+        what you wear should not only complement your appearance, but also
+        express your personality in the most natural and graceful way. From
+        delicate details to refined silhouettes, every item is chosen with
+        intention — ensuring comfort, quality, and style that seamlessly fit
+        into your everyday moments. Whether it’s a simple day out or a special
+        occasion, our collection is here to accompany you with quiet luxury and
+        understated charm. Because you deserve pieces that feel as beautiful as
+        they look — effortlessly, confidently, and uniquely yours.
+      </div>
+      <!-- HOME OVERVIEW -->
+
+  <div class="products">
+
+  <!-- PRODUCT 1 -->
+  <div class="product-card">
+    <div class="product-gallery">
+      <img src="images/Anha23.jpg" class="main-product-image" />
+    </div>
+    <div class="product-info">
+      <h3>Luxury Bag ANHA Series 23</h3>
+      <p>A timeless elegant handbag designed for soft feminine daily look.</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT 2 -->
+  <div class="product-card">
+    <div class="product-gallery">
+      <img src="images/Anha70.jpg" class="main-product-image" />
+    </div>
+    <div class="product-info">
+      <h3>Luxury Bag ANHA Series 70</h3>
+      <p>Minimal chic design with soft luxury aesthetic.</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT 3 -->
+  <div class="product-card">
+    <div class="product-gallery">
+      <img src="images/Anha48d.jpg" class="main-product-image" />
+    </div>
+    <div class="product-info">
+      <h3>Luxury Bag ANHA Series 48d</h3>
+      <p>Statement piece for modern women who love elegance.</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT 4 -->
+  <div class="product-card">
+    <div class="product-gallery">
+      <img src="images/Anha56.jpg" class="main-product-image" />
+    </div>
+    <div class="product-info">
+      <h3>Luxury Bag ANHA Series 56</h3>
+      <p>Soft luxury design with elegant silhouette.</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT 5 -->
+  <div class="product-card">
+    <div class="product-gallery">
+      <img src="images/Anha55b.jpg" class="main-product-image" />
+    </div>
+    <div class="product-info">
+      <h3>Luxury Bag ANHA Series 55B</h3>
+      <p>Minimal yet premium aesthetic.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="product-card">
+
+  <div class="product-gallery">
+    <img src="images/parfum.png" class="main-product-image">
+  </div>
+
+  <div class="product-info">
+
+    <h3>Signature Perfume</h3>
+
+<div class="price">
+SPECIAL PRICE EDITION SOFT LAUNCHING • Rp99.800
+</div>
+
+<p>
+Elegant feminine fragrance specially released for our soft launching collection.
+</p>
+
+  </div>
+
+</div>
+
+<!-- CATALOG CTA SECTION -->
+<section class="catalog-section">
+
+  <div class="catalog-box">
+    <h3>95++ Selected Collections</h3>
+
+    <p>
+      Discover our complete curated collection of premium bags and
+      accessories. Every piece is carefully selected to bring elegance,
+      confidence, and timeless beauty to your style.
+    </p>
+
+    <div class="catalog-buttons">
+
+      <!-- tombol PDF -->
+    <a href="images/katalog anrise hatoe 2026.pdf" class="catalog-btn" target="_blank">
+  📄 View Full Catalog (PDF)
+</a>
+
+      <!-- tombol WA admin -->
+      <a href="https://wa.me/6281211673478" class="catalog-btn secondary" target="_blank">
+        💬 Ask Admin
+      </a>
+
+    </div>
+  </div>
+
+</section>
+
+      <!-- TESTIMONIAL -->
+       <!-- MATERIAL & QUALITY -->
+
+<section id="quality">
+
+  <div class="section-title">
+    <h2>Material & Quality</h2>
+    <p>Crafted with attention to detail and timeless elegance.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>✨ Premium Material</h3>
+      <p>
+        Carefully selected materials that offer a refined look,
+        comfortable feel, and lasting quality.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🧵 Neat Finishing</h3>
+      <p>
+        Every detail is thoughtfully finished to create a clean,
+        elegant, and premium appearance.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🤎 Timeless Design</h3>
+      <p>
+        Designed with classic aesthetics that remain stylish
+        beyond seasonal trends.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>👜 Daily Comfort</h3>
+      <p>
+        Combining beauty and functionality to support your
+        everyday lifestyle effortlessly.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>✔️ Quality Checked</h3>
+      <p>
+        Each product is carefully inspected before shipping
+        to ensure excellent condition.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>💎 Curated Collection</h3>
+      <p>
+        Every piece is handpicked to reflect the classy,
+        feminine, and elegant identity of Anrise Hatoe.
+      </p>
+    </div>
+
+  </div>
+
+<h2>What Our Anrise Ladies Say</h2>
+<p>Real experiences from women who choose elegance every day.</p>
+</section>
+
+<section id="testimonials"></section>
+<div class="testi-card">
+
+  <div class="review-user">
+    <img src="images/zahra.jpeg" alt="Customer">
+
+    <div>
+      <h5>@_alzhra1</h5>
+      <span>★★★★★</span>
+    </div>
+  </div>
+
+  <p>
+    "Bag nya bener-bener keliatan mahal dan elegant 😭💖 warnanya classy banget dipake daily."
+  </p>
+
+</div>
+
+<div class="testi-card">
+
+  <div class="review-user">
+    <img src="images/andina.jpeg" alt="Customer">
+
+    <div>
+      <h5>@andinaafe</h5>
+      <span>★★★★★</span>
+    </div>
+  </div>
+
+  <p>
+    "Modelnya classy banget, gampang dipaduin sama outfit apa aja. Fix jadi tas andalan aku."
+  </p>
+
+</div>
+
+<div class="testi-card">
+
+  <div class="review-user">
+    <img src="images/aura.jpeg" alt="Customer">
+
+    <div>
+      <h5>@a.urraa</h5>
+      <span>★★★★★</span>
+    </div>
+  </div>
+
+  <p>
+    "Walaupun simple, tapi vibes luxury-nya dapet banget. Banyak yang nanya beli di mana!"
+  </p>
+
+</div>
+      <!-- RESELLER -->
+      <section id="reseller">
+  <div class="section-title">
+    <h2>How To Become An Agent</h2>
+    <p> Grow together with Anrise Hatoe and become part of our classy fashion
+          community.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>1️⃣ Contact Us</h3>
+      <p>
+        Reach our team through WhatsApp and receive complete partnership information.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>2️⃣ Registration</h3>
+      <p>
+        Complete the registration process and choose the partnership package.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>3️⃣ Receive Support</h3>
+      <p>
+        Get catalog, promotional materials, and selling guidance.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>4️⃣ Start Selling</h3>
+      <p>
+        Begin growing your business with our premium collection.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+      </section>
+
+      <section class="benefits">
+
+  <div class="section-title">
+    <h2>Agent Benefits</h2>
+    <p>Exclusive advantages for our partners</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>💰 Competitive Profit</h3>
+      <p>Attractive margin opportunities for every sale.</p>
+    </div>
+
+    <div class="card">
+      <h3>📸 Marketing Materials</h3>
+      <p>Ready-to-use photos, videos and promotional content.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚚 Nationwide Shipping</h3>
+      <p>Support for delivery across Indonesia.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤝 Dedicated Support</h3>
+      <p>Direct assistance from the Anrise Hatoe team.</p>
+    </div>
+
+  </div>
+
+</section>
+  
+      <section class="founder">
+
+  <div class="section-title">
+    <h2>Distributor & Agent Opportunity</h2>
+    <p>Join our growing fashion business network across Indonesia</p>
+  </div>
+
+  <h3 style="margin-bottom:15px;">
+    📍 Looking For 10 Distributors & 38 Main Agents Across Indonesia
+  </h3>
+
+  <p>
+    We are expanding our distribution network and looking for committed
+    business partners to grow together with Anrise Hatoe.
+  </p>
+
+  <br>
+
+  <h3>✨ Qualifications</h3>
+
+  <p>
+    • Have an existing business<br>
+    • Local domicile in the assigned area<br>
+    • Committed, professional, and transparent
+  </p>
+
+  <br>
+
+  <h3>📋 Requirements</h3>
+
+  <p>
+    • Distributor: Minimum order 200 pcs (PO based on catalog)<br>
+    • Agent: Minimum order 100 pcs (PO based on catalog)<br>
+    • Manage regional resellers<br>
+    • Long-term partnership commitment<br>
+    • Cooperation deposit based on agreement<br>
+    • Complete administrative requirements
+  </p>
+
+  <br>
+
+  <h3>🎁 Benefits</h3>
+
+  <p>
+    • Business development mentoring<br>
+    • National & international networking opportunities<br>
+    • Business community access<br>
+    • Business asset development support<br>
+    • Shopping vouchers<br>
+    • Capital rewards program<br>
+    • Annual bonuses<br>
+    • Special pricing & promotion support<br>
+    • Free gimmicks & advertising materials<br>
+    • Social media content support<br>
+    • Business quality improvement training & certification<br>
+    • Additional social and partnership benefits
+  </p>
+
+  <br>
+
+  <h3>🌏 Special Program For Eastern Indonesia</h3>
+
+  <p>
+    Agent Without Initial Capital Program Available.
+    Contact our admin for further information and qualification details.
+  </p>
+
+</section>
+
+  <!-- WHY PARTNER -->
+
+      <section class="partner-section">
+        <div class="section-title">
+          <h2>Why Partner With Anrise Hatoe?</h2>
+          <p>Grow your business with a trusted premium fashion brand.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>✨ 95+ Product Collection</h3>
+            <p>
+              Wide range of fashion and beauty products ready for your
+              customers.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>💎 Premium Brand Identity</h3>
+            <p>
+              Elegant branding and luxury aesthetic that attract modern women.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>📱 Marketing Support</h3>
+            <p>
+              Receive promotional materials and content support for selling.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>⚡ Fast Response Team</h3>
+            <p>Dedicated support team ready to assist your business needs.</p>
+          </div>
+
+          <div class="card">
+            <h3>🚚 Nationwide Shipping</h3>
+            <p>Reliable shipping service across Indonesia.</p>
+          </div>
+
+          <div class="card">
+            <h3>🤝 Reseller & Agent Program</h3>
+            <p>Flexible partnership opportunities with attractive benefits.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FAQ SECTION -->
+
+<section class="faq-section" id="faq">
+  <div class="section-title">
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know before ordering</p>
+  </div>
+
+  <div class="faq-grid">
+
+    <div class="faq-box">
+      <h3>Apakah tersedia program reseller?</h3>
+      <p>Ya, kami membuka peluang reseller & agent dengan sistem yang mudah dan fleksibel.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>Bagaimana cara menjadi reseller?</h3>
+      <p>Cukup hubungi kami via WhatsApp, lalu tim akan membantu proses pendaftaran.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>Apakah tersedia pilihan warna?</h3>
+      <p>Beberapa produk tersedia dalam beberapa pilihan warna sesuai stok yang ada.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>Berapa lama pengiriman?</h3>
+      <p>Pengiriman biasanya 2–5 hari kerja tergantung lokasi tujuan.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>Apakah pengiriman ke seluruh Indonesia?</h3>
+      <p>Ya, kami melayani pengiriman ke seluruh wilayah Indonesia.</p>
+    </div>
+
+  </div>
+</section>
+
+     <section class="founder" id="founder">
+
+  <div class="founder-wrap">
+
+    <img src="images/kaeva.jpeg" alt="Founder Anrise Hatoe">
+
+    <div class="founder-content">
+
+      <div class="section-title">
+        <h2>Message From Founder</h2>
+        <p>Anrise Hatoe Story</p>
+      </div>
+
+      <p>
+        “Anrise Hatoe hadir untuk perempuan yang ingin tampil classy,
+        feminine, elegant, dan percaya diri dalam setiap momen.
+        Kami percaya bahwa fashion bukan hanya tentang penampilan,
+        tetapi juga tentang bagaimana seseorang mengekspresikan
+        identitas dirinya.”
+        <br><br>
+        Dengan kombinasi fashion item, classy bag collection,
+        dan signature perfume scent, Anrise Hatoe ingin menjadi
+        bagian dari daily lifestyle perempuan modern.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+      <footer>© 2026 Anrise Hatoe — Fashion & Beauty Brand</footer>
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("loader").style.opacity = "0";
+          document.getElementById("loader").style.visibility = "hidden";
+          document.getElementById("loader").style.pointerEvents = "none";
+        }, 1500);
+      });
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("active");
+      }
+
+      function closeMenu() {
+        document.getElementById("sidebar").classList.remove("active");
+      }
+
+
+      /* ACTIVE NAVIGATION */
+
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".sidebar ul li a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+
+          if (pageYOffset >= sectionTop - 150) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+
+          if (link.getAttribute("href").includes(current)) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("active");
+        document.getElementById("overlay").classList.toggle("active");
+      }
+
+      function closeMenu() {
+        document.getElementById("sidebar").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+      }
+
+      const galleries = document.querySelectorAll(".product-card");
+
+      galleries.forEach((card) => {
+        const mainImage = card.querySelector(".main-product-image");
+        const thumbs = card.querySelectorAll(".thumbs img");
+
+        thumbs.forEach((img) => {
+          img.addEventListener("click", () => {
+            mainImage.src = img.src;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
